@@ -12,11 +12,10 @@ export class LoginPage extends BasePage {
    */
   constructor(page) {
     super(page);
-
     this.emailInput = page.getByLabel(UI_LABELS.EMAIL);
     this.passwordInput = page.getByLabel(UI_LABELS.PASSWORD);
     this.loginButton = page.getByRole('button', { name: UI_BUTTONS.LOGIN, exact: true });
-    this.errorMessage = page.getByText(UI_MESSAGES.ERROR_INVALID_CREDENTIALS);
+    this.errorMessage = page.getByText(UI_MESSAGES.INVALID_CREDENTIALS);
   }
 
   /**
@@ -24,13 +23,12 @@ export class LoginPage extends BasePage {
    *
    * @param {string} email - User email address.
    * @param {string} password - User password.
-   * @returns {Promise<void>}
+   * @returns {Promise<void>} Resolves when login action is submitted.
    */
   async login(email, password) {
     if (typeof email !== 'string' || typeof password !== 'string') {
       throw new TypeError('Parameters "email" and "password" must be strings.');
     }
-
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.loginButton.click();

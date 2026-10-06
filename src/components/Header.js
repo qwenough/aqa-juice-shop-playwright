@@ -7,13 +7,14 @@ import { UI_BUTTONS } from '../../config/constants.js';
  */
 export class Header {
   /**
+   * Initializes header elements and validates the page instance.
+   *
    * @param {Page} page - Playwright page.
    */
   constructor(page) {
     if (!page || typeof page.getByRole !== 'function') {
       throw new TypeError('Parameter "page" must be a valid Playwright Page instance.');
     }
-
     this.page = page;
     this.homeButton = page.getByRole('button', { name: UI_BUTTONS.NAV_HOME });
     this.accountButton = page.getByRole('button', { name: UI_BUTTONS.ACCOUNT });
@@ -25,7 +26,7 @@ export class Header {
   /**
    * Opens the Account menu dropdown.
    *
-   * @returns {Promise<void>}
+   * @returns {Promise<void>} Resolves when the account menu is opened.
    */
   async openAccountMenu() {
     await this.accountButton.click();
@@ -34,7 +35,7 @@ export class Header {
   /**
    * Opens the Account menu and clicks Login.
    *
-   * @returns {Promise<void>}
+   * @returns {Promise<void>} Resolves when navigated to the login page.
    */
   async navigateToLogin() {
     await this.openAccountMenu();
@@ -44,7 +45,7 @@ export class Header {
   /**
    * Clicks the basket button to navigate to the cart.
    *
-   * @returns {Promise<void>}
+   * @returns {Promise<void>} Resolves when navigated to the basket.
    */
   async openBasket() {
     await this.basketButton.click();

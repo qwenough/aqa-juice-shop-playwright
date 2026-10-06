@@ -8,6 +8,7 @@ export const UI_BUTTONS = {
   NAV_BASKET: 'Show the shopping cart',
   NAV_HOME: 'Back to homepage',
   LOGOUT: 'Logout',
+  DELETE_ITEM: 'delete',
 };
 
 export const UI_LABELS = {
@@ -16,8 +17,8 @@ export const UI_LABELS = {
 };
 
 export const UI_MESSAGES = {
-  ERROR_INVALID_CREDENTIALS: 'Invalid email or password.',
-  SNACKBAR_ADDED: 'Placed Apple Juice (1000ml) into basket.',
+  INVALID_CREDENTIALS: 'Invalid email or password.',
+  SNACKBAR_ADDED: 'basket.',
 };
 
 export const APP_INFO = {

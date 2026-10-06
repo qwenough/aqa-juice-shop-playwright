@@ -13,7 +13,6 @@ export class ProductsPage extends BasePage {
    */
   constructor(page) {
     super(page);
-
     this.snackbarMessage = page.getByText(UI_MESSAGES.SNACKBAR_ADDED);
   }
 
@@ -21,13 +20,12 @@ export class ProductsPage extends BasePage {
    * Gets product card locator by product name.
    *
    * @param {string} productName - Product title.
-   * @returns {Locator}
+   * @returns {Locator} Locator for the specific product card.
    */
   getProductCard(productName) {
     if (typeof productName !== 'string' || productName.trim() === '') {
       throw new TypeError('Parameter "productName" must be a non-empty string.');
     }
-
     return this.page.locator('mat-card', { hasText: productName });
   }
 
@@ -35,7 +33,7 @@ export class ProductsPage extends BasePage {
    * Adds product to basket by product name.
    *
    * @param {string} productName - Product title.
-   * @returns {Promise<void>}
+   * @returns {Promise<void>} Resolves when the add button is clicked.
    */
   async addProductToBasket(productName) {
     const productCard = this.getProductCard(productName);
