@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { dismissPopups } from '../src/utils/popupHelper.js';
-import { APP_INFO, UI_BUTTONS } from '../config/constants.js';
+import { BasePage } from '../src/pages/BasePage.js';
+import { APP_INFO } from '../config/constants.js';
 
 test.describe('Init', () => {
   test('TC-001: Dismiss welcome banner and accept cookies', async ({ page }) => {
-    await page.goto('/');
-    await dismissPopups(page);
+    const basePage = new BasePage(page);
 
-    const homeButton = page.getByRole('button', { name: UI_BUTTONS.NAV_HOME });
+    await basePage.open();
+    await basePage.dismissPopups();
 
-    await expect(homeButton).toBeVisible();
-    await expect(homeButton).toContainText(APP_INFO.TITLE);
+    await expect(basePage.header.homeButton).toBeVisible();
+    await expect(basePage.header.homeButton).toContainText(APP_INFO.TITLE);
   });
 });

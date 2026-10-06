@@ -1,31 +1,33 @@
 import { test, expect } from '@playwright/test';
-import { dismissPopups } from '../src/utils/popupHelper.js';
-import { UI_BUTTONS, UI_MESSAGES } from '../config/constants.js';
+import { ProductsPage } from '../src/pages/ProductsPage.js';
+import { BasketPage } from '../src/pages/BasketPage.js';
 
 const PRODUCT_NAME = 'Apple Juice';
 const EXPECTED_COUNT_AFTER_ADD = '1';
 
 test.describe('Basket', () => {
+  let productsPage;
+  let basketPage;
+
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-    await dismissPopups(page);
+    productsPage = new ProductsPage(page);
+    basketPage = new BasketPage(page);
+
+    await productsPage.open();
+    await productsPage.dismissPopups();
   });
 
-  test('TC-008: Add "Apple Juice" to basket and verify dynamic feedback', async ({ page }) => {
-    const productCard = page.locator('mat-card', { hasText: PRODUCT_NAME });
-    await productCard.getByRole('button', { name: UI_BUTTONS.ADD_TO_BASKET }).click();
+  test('TC-008: Add "Apple Juice" to basket and verify dynamic feedback', async () => {
+    await productsPage.addProductToBasket(PRODUCT_NAME);
 
-    await expect(page.getByText(UI_MESSAGES.SNACKBAR_ADDED)).toBeVisible();
-    await expect(page.getByRole('button', { name: UI_BUTTONS.NAV_BASKET })).toContainText(
-      EXPECTED_COUNT_AFTER_ADD,
-    );
+    await expect(productsPage.snackbarMessage).toBeVisible();
+    await expect(productsPage.header.basketButton).toContainText(EXPECTED_COUNT_AFTER_ADD);
   });
 
-  test('TC-009: Open basket and verify added product details', async ({ page }) => {
-    const productCard = page.locator('mat-card', { hasText: PRODUCT_NAME });
-    await productCard.getByRole('button', { name: UI_BUTTONS.ADD_TO_BASKET }).click();
+  test('TC-009: Open basket and verify added product details', async () => {
+    await productsPage.addProductToBasket(PRODUCT_NAME);
 
-    await page.getByRole('button', { name: UI_BUTTONS.NAV_BASKET }).click();
-    await expect(page.locator('mat-row', { hasText: PRODUCT_NAME })).toBeVisible();
+    await basketPage.header.openBasket();
+    await expect(basketPage.getBasketItem(PRODUCT_NAME)).toBeVisible();
   });
 });
