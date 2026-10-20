@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../src/pages/LoginPage.js';
-import { USERS } from '../config/testData.js';
+import { LoginPage } from '../../src/pages/LoginPage.js';
+import { USERS } from '../../config/testData.js';
 
 test.describe('Login', () => {
   let loginPage;

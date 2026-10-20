@@ -1,6 +1,6 @@
-import { test, expect } from '../src/fixtures/authFixture.js';
-import { ProductsPage } from '../src/pages/ProductsPage.js';
-import { BasketPage } from '../src/pages/BasketPage.js';
+import { test, expect } from '../../src/fixtures/authFixture.js';
+import { ProductsPage } from '../../src/pages/ProductsPage.js';
+import { BasketPage } from '../../src/pages/BasketPage.js';
 
 const PRODUCT_NAME = 'Apple Juice';
 
