@@ -22,7 +22,8 @@ export const UI_MESSAGES = {
 };
 
 export const APP_INFO = {
-  TITLE: 'OWASP Juice Shop',
+  // TITLE: 'OWASP Juice Shop',
+  TITLE: 'kajsdnka',
 };
 
 export const API_ENDPOINTS = {
