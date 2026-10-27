@@ -24,3 +24,25 @@ export const UI_MESSAGES = {
 export const APP_INFO = {
   TITLE: 'OWASP Juice Shop',
 };
+
+export const API_ENDPOINTS = {
+  LOGIN: '/rest/user/login',
+  PRODUCTS_SEARCH: '/rest/products/search',
+  BASKET_ITEMS: '/api/BasketItems',
+  BASKET: '/rest/basket',
+};
+
+export const HTTP_STATUS = {
+  OK: 200,
+  CREATED: 201,
+  BAD_REQUEST: 400,
+  UNAUTHORIZED: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  INTERNAL_SERVER_ERROR: 500,
+};
+
+export const STATUS_SUCCESS = 'success';
+
+export const DEFAULT_PRODUCT_QUANTITY = 1;
+export const DEFAULT_SEARCH_QUERY = '';

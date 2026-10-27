@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { BasePage } from '../src/pages/BasePage.js';
-import { APP_INFO } from '../config/constants.js';
+import { BasePage } from '../../src/pages/BasePage.js';
+import { APP_INFO } from '../../config/constants.js';
 
 test.describe('Init', () => {
   test('TC-001: Dismiss welcome banner and accept cookies', async ({ page }) => {
